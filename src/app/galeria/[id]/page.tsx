@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { use, useEffect, useState } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { useCartStore } from '@/store/cartStore';
@@ -8,7 +8,8 @@ import { Product } from '@/types/product';
 import { FaArrowLeft, FaShoppingCart } from 'react-icons/fa';
 import LoadingSpinner from '@/components/ui/LoadingSpinner';
 
-export default function ProductPage({ params }: { params: { id: string } }) {
+export default function ProductPage({ params }: { params: Promise<{ id: string }> }) {
+  const { id } = use(params);
   const [product, setProduct] = useState<Product | null>(null);
   const [loading, setLoading] = useState(true);
   const { addToCart } = useCartStore();
@@ -16,13 +17,13 @@ export default function ProductPage({ params }: { params: { id: string } }) {
   useEffect(() => {
     // Simulamos una carga de datos
     const timer = setTimeout(() => {
-      const foundProduct = products.find(p => p.id === params.id);
+      const foundProduct = products.find(p => p.id === id);
       setProduct(foundProduct || null);
       setLoading(false);
     }, 500);
 
     return () => clearTimeout(timer);
-  }, [params.id]);
+  }, [id]);
 
   const handleAddToCart = () => {
     if (product) {

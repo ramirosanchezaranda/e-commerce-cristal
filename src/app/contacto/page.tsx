@@ -19,8 +19,9 @@ export default function ContactPage() {
   });
 
   const onSubmit = (data: FormData) => {
-    console.log(data);
-    // Lógica de envío
+    // Sin servidor de correo: se abre el mail con el mensaje escrito
+    const body = `${data.message}\n\n${data.name}\n${data.email}`;
+    window.location.href = `mailto:contacto@impactocristal.com?subject=${encodeURIComponent('Consulta desde la web')}&body=${encodeURIComponent(body)}`;
   };
 
   return (
