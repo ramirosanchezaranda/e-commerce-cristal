@@ -15,6 +15,7 @@ export interface CartState {
   totalItems: () => number;
   addToCart: (product: Omit<CartItem, 'quantity'>) => void;
   removeFromCart: (productId: string) => void;
+  decreaseQuantity: (productId: string) => void;
   clearCart: () => void;
 }
 
@@ -40,6 +41,13 @@ export const useCartStore = create<CartState>()(
       removeFromCart: (productId) => {
         set({
           cart: get().cart.filter(p => p.id !== productId)
+        });
+      },
+      decreaseQuantity: (productId) => {
+        set({
+          cart: get().cart
+            .map(p => p.id === productId ? {...p, quantity: p.quantity - 1} : p)
+            .filter(p => p.quantity > 0)
         });
       },
       clearCart: () => {

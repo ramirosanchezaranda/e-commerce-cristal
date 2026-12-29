@@ -13,21 +13,10 @@ interface CartItemProps {
 }
 
 export const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, image }) => {
-  const { addToCart, removeFromCart } = useCartStore();
+  const { addToCart, removeFromCart, decreaseQuantity } = useCartStore();
 
   const handleIncrement = () => {
     addToCart({ id, name, price, image });
-  };
-
-  const handleDecrement = () => {
-    if (quantity === 1) {
-      removeFromCart(id);
-    } else {
-      // Implementar la lógica para decrementar
-      const item = { id, name, price, image };
-      removeFromCart(id);
-      addToCart(item); // Remove quantity from the spread as it's handled by the store
-    }
   };
 
   return (
@@ -52,7 +41,8 @@ export const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, i
       <div className="flex items-center space-x-4">
         <div className="flex items-center space-x-2">
           <button
-            onClick={handleDecrement}
+            onClick={() => decreaseQuantity(id)}
+            aria-label={`Quitar uno de ${name}`}
             className="p-1 text-gray-500 hover:text-impacto-purple transition-colors"
           >
             <FaMinus size={14} />
@@ -60,6 +50,7 @@ export const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, i
           <span className="w-8 text-center">{quantity}</span>
           <button
             onClick={handleIncrement}
+            aria-label={`Agregar uno de ${name}`}
             className="p-1 text-gray-500 hover:text-impacto-purple transition-colors"
           >
             <FaPlus size={14} />
@@ -67,6 +58,7 @@ export const CartItem: React.FC<CartItemProps> = ({ id, name, price, quantity, i
         </div>
         <button
           onClick={() => removeFromCart(id)}
+          aria-label={`Eliminar ${name}`}
           className="p-1 text-red-500 hover:text-red-600 transition-colors"
         >
           <FaTrash size={16} />
